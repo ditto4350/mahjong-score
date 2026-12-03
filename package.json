@@ -8,7 +8,10 @@
     "test": "node --test",
     "export-csv": "node scripts/export-csv.mjs",
     "report": "node scripts/report-original.mjs",
-    "check-names": "node scripts/check-no-names.mjs"
+    "check-names": "node scripts/check-no-names.mjs",
+    "serve": "node scripts/serve.mjs",
+    "compare": "node scripts/compare-original.mjs",
+    "browser-check": "node scripts/browser-check.mjs"
   },
   "devDependencies": {
     "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
