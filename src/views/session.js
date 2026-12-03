@@ -1,6 +1,6 @@
 // 戦績（SPEC 4-1）：セッションを選び、戦績表・順位表・その日の流れを出す
 import { html, options } from '../ui/html.js';
-import { score, empty, link, playerName } from '../ui/common.js';
+import { score, empty, link, playerName, lastRankOf, rankRowClass, standingClass } from '../ui/common.js';
 import { buildSessions, sessionTable } from '../logic/index.js';
 import { chartAvailable, lineChart } from '../ui/charts.js';
 
@@ -16,6 +16,7 @@ export function render(state, query) {
   if (!sessions.length) return empty('まだ対局がありません', link('input', {}, '対局を記録する', 'button'));
   const session = pickSession(sessions, query.name);
   const t = sessionTable(session);
+  const last = lastRankOf(t.standings);
   const guest = new Map(state.data.players.map((p) => [p.name, p.guest]));
   const list = [...sessions].reverse().map((s) => ({ value: s.name, label: `${s.name}（${s.games.length}回戦）` }));
 
@@ -35,8 +36,8 @@ export function render(state, query) {
         <table class="table">
           <thead><tr><th class="c-rank">順位</th><th>名前</th><th class="r">合計得点</th></tr></thead>
           <tbody>
-            ${t.standings.map((s) => html`<tr>
-              <td class="c-rank"><span class="rank rank-${s.rank}">${s.rank}</span></td>
+            ${t.standings.map((s) => html`<tr class="${rankRowClass(s.rank, last)}">
+              <td class="c-rank"><span class="rank ${standingClass(s.rank, last)}">${s.rank}</span></td>
               <td>${link('personal', { name: s.name }, playerName(s.name, guest.get(s.name)))}</td>
               <td class="r">${score(s.tenths)}</td>
             </tr>`)}

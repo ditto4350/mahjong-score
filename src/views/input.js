@@ -1,6 +1,6 @@
 // 対局の入力（SPEC 4-5）と修正（SPEC 4-6）。修正も同じフォームを使い、同じチェックをかける
 import { html, options } from '../ui/html.js';
-import { score, empty, link, toInputDate, fromInputDate } from '../ui/common.js';
+import { score, empty, link, toInputDate, fromInputDate, rankRowClass } from '../ui/common.js';
 import {
   validateGame, scoreTenths, POINT_TOTAL, buildSessions, sessionNameMap,
 } from '../logic/index.js';
@@ -127,7 +127,7 @@ export function renderConfirm(input, status, { edit = false } = {}) {
     <table class="table">
       <thead><tr><th class="c-rank">順位</th><th>名前</th><th class="r">得点</th><th class="r">スコア</th></tr></thead>
       <tbody>
-        ${RANKS.map((k) => html`<tr>
+        ${RANKS.map((k) => html`<tr class="${rankRowClass(k + 1, 4)}">
           <td class="c-rank"><span class="rank rank-${k + 1}">${k + 1}</span></td>
           <td>${input.names[k]}</td>
           <td class="r num">${(input.points[k] * 100).toLocaleString('ja-JP')}点</td>

@@ -3,7 +3,7 @@
 export const ROUTES = Object.freeze(['input', 'session', 'ranking', 'personal', 'charts', 'games', 'players']);
 export const DEFAULT_ROUTE = 'session';
 
-/** 下（スマホ）／上（PC）のメニュー（SPEC 4-8） */
+/** 上のメニュー（スマホは上のバーの2段目、PC は上のバーの中。SPEC 4-8） */
 export const MENU = Object.freeze([
   { route: 'input', label: '記録', icon: '✎' },
   { route: 'session', label: '戦績', icon: '▦' },

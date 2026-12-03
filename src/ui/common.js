@@ -31,19 +31,33 @@ export function empty(message, action = '') {
 export const toInputDate = (d) => (d || '').replace(/\//g, '-');
 export const fromInputDate = (d) => (d || '').replace(/-/g, '/');
 
-/** ランキングの順位の印：1〜3位は色付き、4位以下は目立たない色（1対局の4位と見分けるため） */
-export const standingClass = (rank) => (rank <= 3 ? `rank-${rank}` : 'rank-other');
+/** 一覧のいちばん下の順位（同点の最下位はみな同じ順位） */
+export const lastRankOf = (rows) => rows.reduce((m, r) => Math.max(m, r.rank), 0);
+
+/** 順位の印：1〜3位は金・銀・銅、最下位はしょんぼり、そのほかは目立たない印 */
+export const standingClass = (rank, last = 0) => {
+  if (rank === 1) return 'rank-1';
+  if (last > 1 && rank === last) return 'rank-last';
+  return rank <= 3 ? `rank-${rank}` : 'rank-other';
+};
+
+/** 行の見た目：1位は目立たせ、最下位は控えめに */
+export const rankRowClass = (rank, last = 0) => {
+  if (rank === 1) return 'row-top';
+  return last > 1 && rank === last ? 'row-last' : '';
+};
 
 /** 順位表（順位・名前・スコア） */
 export function rankingTable(rows, { caption, valueLabel = '合計', guestOf = () => false, showCount = false } = {}) {
   if (!rows.length) return empty('まだ対局がありません');
+  const last = lastRankOf(rows);
   return html`
     <table class="table ranking">
       ${caption ? html`<caption>${caption}</caption>` : ''}
       <thead><tr><th class="c-rank">順位</th><th>名前</th>${showCount ? html`<th class="r">対局数</th>` : ''}<th class="r">${valueLabel}</th></tr></thead>
       <tbody>
-        ${rows.map((r) => html`<tr>
-          <td class="c-rank"><span class="rank ${standingClass(r.rank)}">${r.rank}</span></td>
+        ${rows.map((r) => html`<tr class="${rankRowClass(r.rank, last)}">
+          <td class="c-rank"><span class="rank ${standingClass(r.rank, last)}">${r.rank}</span></td>
           <td>${link('personal', { name: r.name }, playerName(r.name, guestOf(r.name)))}</td>
           ${showCount ? html`<td class="r num">${r.count}</td>` : ''}
           <td class="r">${score(r.tenths)}</td>

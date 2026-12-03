@@ -1,6 +1,6 @@
 // 対局の一覧・修正・削除（SPEC 4-6）
 import { html, options, raw } from '../ui/html.js';
-import { score, empty, link } from '../ui/common.js';
+import { score, empty, link, rankRowClass } from '../ui/common.js';
 import {
   buildSessions, sessionNameMap, suspiciousGames, gameScores, compareGames,
 } from '../logic/index.js';
@@ -38,7 +38,7 @@ function gameCard(x, { warnings = [] } = {}) {
         <span class="ts">入力 ${g.timestamp}</span>
       </header>
       <ol class="results">
-        ${s.map((r) => html`<li><span class="rank rank-${r.rank}">${r.rank}</span><span class="name">${r.name}</span><span class="num point">${r.point}</span>${score(r.tenths)}</li>`)}
+        ${s.map((r) => html`<li class="${rankRowClass(r.rank, 4)}"><span class="rank rank-${r.rank}">${r.rank}</span><span class="name">${r.name}</span><span class="num point">${r.point}</span>${score(r.tenths)}</li>`)}
       </ol>
       ${warnings.length ? html`<ul class="msg warning">${warnings.map((w) => html`<li>⚠ ${w.message}</li>`)}</ul>` : ''}
       <footer class="actions">

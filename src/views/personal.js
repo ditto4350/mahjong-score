@@ -1,6 +1,6 @@
 // 個人成績（SPEC 4-2、4-7 個人成績の詳細）
 import { html, options } from '../ui/html.js';
-import { score, rankText, rate, empty, link, termOptions } from '../ui/common.js';
+import { score, rankText, rate, empty, link, termOptions, rankRowClass } from '../ui/common.js';
 import {
   activeGames, participantNames, playerStats, summarize, termRanking, totalRanking,
 } from '../logic/index.js';
@@ -77,7 +77,7 @@ export function render(state, query) {
         <table class="table history">
           <thead><tr><th class="r">#</th><th>日付</th><th class="c-rank">順位</th><th class="r">スコア</th></tr></thead>
           <tbody>
-            ${s.history.map((h) => html`<tr>
+            ${s.history.map((h) => html`<tr class="${rankRowClass(h.rank, 4)}">
               <td class="r num">${h.no}</td>
               <td>${link('session', { name: h.session }, h.session)}</td>
               <td class="c-rank"><span class="rank rank-${h.rank}">${h.rank}</span></td>
