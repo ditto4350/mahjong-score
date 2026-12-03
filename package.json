@@ -1,0 +1,16 @@
+{
+  "name": "mahjong-score",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "麻雀スコア管理Webアプリ",
+  "scripts": {
+    "test": "node --test",
+    "export-csv": "node scripts/export-csv.mjs",
+    "report": "node scripts/report-original.mjs",
+    "check-names": "node scripts/check-no-names.mjs"
+  },
+  "devDependencies": {
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+  }
+}
